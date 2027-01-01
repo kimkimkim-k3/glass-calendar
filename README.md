@@ -5,10 +5,10 @@
 
 ## 다운로드 및 설치 (GitHub Releases)
 
-1. 이 저장소 오른쪽의 **Releases** → 최신 릴리스로 이동합니다.
+1. 이 저장소 오른쪽의 **Releases** → 최신 릴리스(`v0.1.0`)로 이동합니다.
 2. 아래 설치 파일 중 하나를 내려받습니다.
-   - **`Glass Calendar_0.1.0_x64-setup.exe`** (NSIS 설치 프로그램, 추천 — WebView2 런타임도 함께 설치)
-   - `Glass Calendar_0.1.0_x64_ko-KR.msi` (MSI 설치 패키지)
+   - **`Glass.Calendar_0.1.0_x64-setup.exe`** (NSIS 설치 프로그램, 추천 — 약 1.9 MB, WebView2 런타임도 함께 설치)
+   - `Glass.Calendar_0.1.0_x64_ko-KR.msi` (MSI 설치 패키지 — 약 2.9 MB, 한국어 설치 UI)
 3. 내려받은 파일을 실행하고 안내에 따라 설치합니다.
 4. Windows에서 **Windows의 PC 보호** 파란 경고 창(SmartScreen)이 뜨면 **추가 정보 → 실행**을 누릅니다.
    이 앱은 코드 서명 인증서가 없는 개인 프로젝트라서 처음 실행할 때 한 번 경고가 나타날 수 있습니다.
