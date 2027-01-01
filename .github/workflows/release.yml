@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (for Tauri CLI)
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Build and release with Tauri
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Glass Calendar v__VERSION__"
+          releaseBody: |
+            유리 캘린더(Glass Calendar) v__VERSION__ Windows 설치파일입니다.
+
+            - `*-setup.exe` — NSIS 설치 프로그램 (추천)
+            - `*.msi` — MSI 설치 패키지
+
+            설치할 때 Windows SmartScreen 경고가 뜨면 **추가 정보 → 실행**을 누르세요.
+            일정 데이터는 이 PC의 앱 저장소(localStorage)에 보관되며, 앱의 **백업 저장** 버튼으로 JSON 백업 파일을 만들 수 있습니다.
+          releaseDraft: false
+          prerelease: false
