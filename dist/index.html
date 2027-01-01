@@ -58,6 +58,9 @@ input[type=radio]:checked{transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
 .red b,.hol{color:#e5484d}.hol{font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;max-width:100%}
 .week-mode .day{height:min(60vh,520px);overflow:hidden}.chip{flex:none;width:calc(100% - 4px);font-size:12px;font-weight:600;line-height:1.4;text-align:left;border-left:4px solid var(--k);border-radius:5px;padding:0 3px;background:color-mix(in srgb,var(--k) 32%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .week-mode .chip{white-space:normal;overflow-wrap:anywhere;padding:3px 4px}.more{font-size:11px;line-height:1.2}
+[hidden]{display:none!important}
+button[aria-pressed=false],button:disabled{opacity:.5}button:disabled{cursor:default}
+.opt{gap:8px;font-size:13px;color:var(--mute);cursor:pointer}.opt input[type=checkbox]{width:18px;height:18px;min-width:0;padding:0;margin:0;flex:none;accent-color:var(--accent);box-shadow:inset 0 0 0 1px var(--edge);background:var(--glass);border-radius:5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="blob" style="background:var(--a);top:-20vmax;left:-10vmax"></div>
@@ -72,6 +75,8 @@ input[type=radio]:checked{transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
 <aside class="glass"><input id="q" type="search" placeholder="일정 검색" aria-label="일정 검색"><h2 id="label"></h2><ul id="list"></ul><button class="primary" id="add">일정 추가</button>
 <div class="row tools"><select id="theme" aria-label="화면 모드"><option value="">자동</option><option value="light">밝게</option><option value="dark">어둡게</option></select><select id="pal" aria-label="색 테마"><option value="sea">바다</option><option value="sunset">노을</option><option value="forest">숲</option></select></div>
 <div class="row tools"><button id="export" hidden>백업 저장</button><button id="import">백업 불러오기</button><input id="file" type="file" accept=".json" hidden></div>
+<div class="row tools" id="alarmRow" hidden><button id="alarm" aria-pressed="true">🔔 알림 켜짐</button><button id="pre" aria-pressed="true" title="일정 10분 전에도 알림">10분 전</button><button id="ping">테스트 알림</button></div>
+<label class="row tools opt" id="autoRow" hidden><input type="checkbox" id="auto"><span>Windows 시작 시 자동 실행</span></label>
 <small id="status" role="status">이 브라우저에 저장 중</small></aside>
 </main>
 <dialog class="glass" id="dlg"><form id="form">
@@ -93,7 +98,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let events=load('glass-cal',[]),dels=load('glass-del',[]),sel=new Date(),view=new Date(),week=false,editing=null,db=null,path='';
 events.forEach(e=>{if(!e.id){e.id=crypto.randomUUID();e.dirty=1}});
-const cache=()=>{store('glass-cal',events);store('glass-del',dels)};
+const cache=()=>{store('glass-cal',events);store('glass-del',dels);pushEvents()};
 const fail=()=>$('status').textContent='동기화하지 못했어요. 이 브라우저에는 저장돼 있어요.';
 function flush(){
   cache();if(!db)return;
@@ -357,5 +362,22 @@ void main(){
   };
   paintGL=draw;
 })();
+/* Windows 알림 · 트레이 (Tauri 앱에서만 동작, 브라우저에서는 숨김) */
+const T=window.__TAURI__?.core;
+const alarm=(()=>{const s=load('glass-alarm',{});return {on:s.on!==false,pre:s.pre!==false}})();
+const saveAlarm=()=>store('glass-alarm',{on:alarm.on,pre:alarm.pre});
+const tauriCall=(cmd,args)=>T?T.invoke(cmd,args):Promise.resolve();
+const pushAlarm=()=>tauriCall('set_notify',{enabled:alarm.on,ten:alarm.pre}).catch(()=>{});
+const pushEvents=()=>tauriCall('sync_events',{events:events.map(({dirty,skip,...e})=>({...e,skip:skip||[]}))}).catch(()=>{});
+const paintAlarm=()=>{$('alarm').textContent=alarm.on?'🔔 알림 켜짐':'🔕 알림 꺼짐';$('alarm').setAttribute('aria-pressed',String(alarm.on));$('pre').setAttribute('aria-pressed',String(alarm.pre));$('pre').disabled=!alarm.on};
+if(T){
+  $('alarmRow').hidden=false;$('autoRow').hidden=false;$('status').textContent='이 PC에 저장 중';
+  paintAlarm();pushAlarm();pushEvents();
+  $('alarm').onclick=()=>{alarm.on=!alarm.on;saveAlarm();paintAlarm();pushAlarm();$('status').textContent=alarm.on?'일정 알림을 켰어요.':'일정 알림을 껐어요.'};
+  $('pre').onclick=()=>{if(!alarm.on)return;alarm.pre=!alarm.pre;saveAlarm();paintAlarm();pushAlarm()};
+  $('ping').onclick=()=>tauriCall('test_notify').then(()=>$('status').textContent='테스트 알림을 보냈어요.').catch(()=>$('status').textContent='알림을 보내지 못했어요. Windows 알림 설정을 확인해 주세요.');
+  tauriCall('get_autostart').then(v=>{$('auto').checked=!!v}).catch(()=>{});
+  $('auto').onchange=()=>{const want=$('auto').checked;tauriCall('set_autostart',{enabled:want}).then(v=>{$('auto').checked=!!v;$('status').textContent=v?'Windows 시작 시 자동 실행을 켰어요.':'자동 실행을 껐어요.'}).catch(()=>{$('auto').checked=!want;$('status').textContent='자동 실행 설정을 바꾸지 못했어요.'})};
+}
 grid();list();document.fonts.ready.then(move);
 </script></body></html>
