@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>유리 캘린더</title>
+<title>글래스 캘린더</title>
 <meta name="claude:search" content="리퀴드 글래스 스타일의 월간 캘린더. 날짜를 골라 일정을 추가, 수정, 삭제한다. 흐르는 색 배경 위 반투명 유리 패널과 부드러운 전환 효과가 있는 플래너.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
@@ -383,7 +383,7 @@ if(T){
   $('auto').onchange=()=>{const want=$('auto').checked;tauriCall('set_autostart',{enabled:want}).then(v=>{$('auto').checked=!!v;$('status').textContent=v?'Windows 시작 시 자동 실행을 켰어요.':'자동 실행을 껐어요.'}).catch(()=>{$('auto').checked=!want;$('status').textContent='자동 실행 설정을 바꾸지 못했어요.'})};
 }
 /* 자동 업데이트 (Tauri 앱에서만 동작) */
-const upd={info:null,busy:false,v:'0.3.0'};
+const upd={info:null,busy:false,v:'0.3.1'};
 if(T){
   $('updRow').hidden=false;
   const PA=window.__TAURI__,btn=$('updBtn'),chk=$('updChk'),bar=$('updBar'),fill=bar.firstElementChild;

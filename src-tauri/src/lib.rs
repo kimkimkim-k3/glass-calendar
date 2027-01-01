@@ -109,7 +109,7 @@ fn notify(app: &AppHandle, title: &str, body: &str) -> Result<(), String> {
 fn test_notify(app: AppHandle) -> Result<(), String> {
     notify(
         &app,
-        "유리 캘린더 알림 테스트",
+        "글래스 캘린더 알림 테스트",
         "이렇게 알림이 표시돼요. 일정 시간이 되면 정각과 10분 전에 알려 드릴게요.",
     )
 }
@@ -310,7 +310,7 @@ fn build_tray(app: &tauri::App) -> tauri::Result<()> {
 
     let mut builder = TrayIconBuilder::with_id("glass-calendar")
         .menu(&menu)
-        .tooltip("유리 캘린더")
+        .tooltip("글래스 캘린더")
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {
             "tray-open" => show_main(app),
