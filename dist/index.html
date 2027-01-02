@@ -383,7 +383,7 @@ if(T){
   $('auto').onchange=()=>{const want=$('auto').checked;tauriCall('set_autostart',{enabled:want}).then(v=>{$('auto').checked=!!v;$('status').textContent=v?'Windows 시작 시 자동 실행을 켰어요.':'자동 실행을 껐어요.'}).catch(()=>{$('auto').checked=!want;$('status').textContent='자동 실행 설정을 바꾸지 못했어요.'})};
 }
 /* 자동 업데이트 (Tauri 앱에서만 동작) */
-const upd={info:null,busy:false,v:'0.3.1'};
+const upd={info:null,busy:false,v:'0.3.2'};
 if(T){
   $('updRow').hidden=false;
   const PA=window.__TAURI__,btn=$('updBtn'),chk=$('updChk'),bar=$('updBar'),fill=bar.firstElementChild;

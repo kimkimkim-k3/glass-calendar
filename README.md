@@ -1,7 +1,7 @@
 # 🪟 글래스 캘린더 (Glass Calendar)
 
 리퀴드 글래스 스타일의 월간 캘린더 데스크톱 앱입니다. 흐르는 색 배경 위 반투명 유리 패널, 부드러운 전환 효과와 WebGL 셰이더 배경을 갖춘 Windows용 플래너입니다.
-단일 HTML 파일로 만들어진 원본을 [Tauri v2](https://v2.tauri.app/)로 감싸 Windows 네이티브 앱(`.exe` / `.msi`)으로 제공합니다. v0.2.0부터 **Windows 알림(정각·10분 전)**, **시스템 트레이**, **Windows 시작 시 자동 실행(선택)** 을 지원하고, v0.3.0부터 **앱 안에서 자동 업데이트**됩니다. v0.3.1에서 표시 이름을 **글래스 캘린더**로 바꾸었습니다.
+단일 HTML 파일로 만들어진 원본을 [Tauri v2](https://v2.tauri.app/)로 감싸 Windows 네이티브 앱(`.exe` / `.msi`)으로 제공합니다. v0.2.0부터 **Windows 알림(정각·10분 전)**, **시스템 트레이**, **Windows 시작 시 자동 실행(선택)** 을 지원하고, v0.3.0부터 **앱 안에서 자동 업데이트**됩니다. v0.3.1에서 표시 이름을 **글래스 캘린더**로 바꾸었고, v0.3.2에서 앱 아이콘을 **아이스 블루 리퀴드 글래스** 아이콘으로 바꾸었습니다.
 
 ## 안내
 
@@ -10,10 +10,10 @@
 
 ## 다운로드 및 설치 (GitHub Releases)
 
-1. 이 저장소 오른쪽의 **Releases** → 최신 릴리스(`v0.3.1`)로 이동합니다.
+1. 이 저장소 오른쪽의 **Releases** → 최신 릴리스(`v0.3.2`)로 이동합니다.
 2. 아래 설치 파일 중 하나를 내려받습니다.
-   - **`Glass.Calendar_0.3.1_x64-setup.exe`** (NSIS 설치 프로그램, 추천 — WebView2 런타임도 함께 설치)
-   - `Glass.Calendar_0.3.1_x64_ko-KR.msi` (MSI 설치 패키지 — 한국어 설치 UI)
+   - **`Glass.Calendar_0.3.2_x64-setup.exe`** (NSIS 설치 프로그램, 추천 — WebView2 런타임도 함께 설치)
+   - `Glass.Calendar_0.3.2_x64_ko-KR.msi` (MSI 설치 패키지 — 한국어 설치 UI)
 3. 내려받은 파일을 실행하고 안내에 따라 설치합니다.
 4. Windows에서 **Windows의 PC 보호** 파란 경고 창(SmartScreen)이 뜨면 **추가 정보 → 실행**을 누릅니다.
    이 앱은 코드 서명 인증서가 없는 개인 프로젝트라서 처음 실행할 때 한 번 경고가 나타날 수 있습니다.
@@ -46,7 +46,7 @@
 - 앱이 켜질 때 GitHub Releases의 `latest.json`을 조용히 확인합니다. 인터넷이 없거나 확인에 실패하면 아무 안내 없이 넘어갑니다.
 - 새 버전이 있으면 사이드바에 **`새 버전 vX.X.X 업데이트`** 버튼이 나타납니다.
 - 버튼을 누르면 내려받기 진행률(%)이 표시되고, 서명을 확인한 뒤 설치·자동 재시작됩니다.
-- 사이드바 아래 **업데이트 확인** 버튼으로 직접 확인할 수도 있고, 옆에 현재 버전(`v0.3.1`)이 표시됩니다.
+- 사이드바 아래 **업데이트 확인** 버튼으로 직접 확인할 수도 있고, 옆에 현재 버전(`v0.3.2`)이 표시됩니다.
 - 업데이트 파일은 Tauri 서명키(Ed25519 / minisign)로 서명되며, 앱에 내장된 공개키와 맞지 않으면 설치하지 않습니다.
 - **v0.2.0 이하에서 올라오는 경우**에는 자동 업데이트 기능이 없으므로, `v0.3.0` 설치 파일을 한 번 직접 내려받아 설치해야 합니다. 그다음 버전부터는 자동으로 업데이트됩니다.
 
@@ -76,7 +76,7 @@
 │  ├─ build.rs
 │  ├─ tauri.conf.json       # 창 크기·번들(NSIS/MSI)·아이콘 설정
 │  ├─ capabilities/default.json
-│  ├─ icons/                # 앱 아이콘 (.ico, .png)
+│  ├─ icons/                # 아이스 블루 리퀴드 글래스 앱 아이콘 (.ico, .png)
 │  └─ src/main.rs, lib.rs   # 트레이, 알림 스케줄러, 자동 실행·업데이트 명령
 ├─ .github/workflows/release.yml   # GitHub Actions 자동 빌드·배포
 ├─ LICENSE                  # MIT
@@ -85,7 +85,7 @@
 
 ## 빌드 및 릴리스
 
-- **자동 릴리스**: `v*` 태그(예: `v0.3.1`)를 푸시하면 GitHub Actions(`windows-latest`)가 Tauri CLI로 빌드해 `.exe`(NSIS)와 `.msi` 설치파일, 업데이트 서명(`.sig`), `latest.json`을 GitHub Release에 자동 업로드합니다. Actions 탭에서 **Release** 워크플로를 직접 실행(`workflow_dispatch`)할 수도 있습니다.
+- **자동 릴리스**: `v*` 태그(예: `v0.3.2`)를 푸시하면 GitHub Actions(`windows-latest`)가 Tauri CLI로 빌드해 `.exe`(NSIS)와 `.msi` 설치파일, 업데이트 서명(`.sig`), `latest.json`을 GitHub Release에 자동 업로드합니다. Actions 탭에서 **Release** 워크플로를 직접 실행(`workflow_dispatch`)할 수도 있습니다.
 - 자동 업데이트 서명에는 GitHub Actions Secret `TAURI_SIGNING_PRIVATE_KEY`(Tauri 서명 개인키)와 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`(개인키 비밀번호)가 사용됩니다.
 - **로컬 빌드** (Windows + Rust + Node.js 필요):
 
